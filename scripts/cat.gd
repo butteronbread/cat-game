@@ -47,4 +47,11 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.get_parent().name == "fishs":
 		body.eaten = true
 		await body.finish_eat
+		$"..".score += 1
+		$"../score".text = str($"..".score)
 		$animated.play("idle")
+		
+	if body.get_parent().name == "rocks":
+		body.dead = true
+		await body.finish_die
+		$"..".living = false

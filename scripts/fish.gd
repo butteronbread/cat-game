@@ -17,12 +17,15 @@ func _ready() -> void:
 	speed = $"../..".speed
 
 func _process(delta: float) -> void:
-	position.y += screen_size.y*0.7 * delta * speed
-	
-	if position.y > screen_size.y:
-		queue_free()
-	
-	if eaten:
-		if position.y >= screen_size.y*0.8:
+	if $"../..".living:
+		position.y += screen_size.y*0.7 * delta * speed
+		
+		if position.y > screen_size.y:
 			queue_free()
-			finish_eat.emit()
+		
+		if eaten:
+			if position.y >= screen_size.y*0.8:
+				queue_free()
+				finish_eat.emit()
+	else:
+		$AnimatedSprite2D.pause()

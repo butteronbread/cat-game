@@ -1,12 +1,12 @@
 extends CharacterBody2D
 
-signal finish_eat
+signal finish_die
 
 var screen_size : Vector2i
 var laneW : float
 var speed : float
 var lane : int
-var eaten : bool = false
+var dead : bool = false
 
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
@@ -17,14 +17,15 @@ func _ready() -> void:
 	speed = $"../..".speed
 
 func _process(delta: float) -> void:
-	position.y += screen_size.y*0.7 * delta * speed
-	
-	if position.y > screen_size.y:
-		queue_free()
-	
-	if eaten:
-		if position.y >= screen_size.y*0.8:
+	if $"../..".living:
+		position.y += screen_size.y*0.7 * delta * speed
+		
+		if position.y > screen_size.y:
 			queue_free()
-			finish_eat.emit()
-			
-## wip didnt change same as fish fix
+		
+		if dead:
+			if position.y >= screen_size.y*0.8:
+				queue_free()
+				finish_die.emit()
+	else:
+		$AnimatedSprite2D.pause()

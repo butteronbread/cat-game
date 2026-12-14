@@ -8,5 +8,16 @@ script = ExtResource("1_bofkp")
 
 [node name="fishs" type="Node" parent="." unique_id=1690307480]
 
+[node name="rocks" type="Node" parent="." unique_id=1179116582]
+
 [node name="cat" parent="." unique_id=2127412280 instance=ExtResource("1_8r3iy")]
 position = Vector2(369, 1541)
+
+[node name="score" type="Label" parent="." unique_id=1328935578]
+offset_top = 40.0
+offset_right = 720.0
+offset_bottom = 215.0
+theme_override_font_sizes/font_size = 128
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
