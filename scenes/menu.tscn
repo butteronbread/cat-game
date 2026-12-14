@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c83tj8rvxb1ri"]
+
+[ext_resource type="PackedScene" uid="uid://bop34i5gh08g2" path="res://scenes/button.tscn" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://djms2q26c7txc" path="res://assets/play.png" id="2_con2f"]
+
+[node name="menu" type="Control" unique_id=992457485]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="button" parent="." unique_id=1825092835 instance=ExtResource("1_vjb58")]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 662.0
+offset_right = 540.0
+offset_bottom = 846.0
+texture_normal = ExtResource("2_con2f")
+destination = "play"
+button_name = "play"

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://n4yljigx1dev"]
+
+[ext_resource type="Script" uid="uid://6fhi4wh6hqrl" path="res://scripts/fish.gd" id="1_8g0i4"]
+[ext_resource type="Texture2D" uid="uid://drq7i1lwncylm" path="res://assets/fish.png" id="1_n6yr6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8g0i4"]
+atlas = ExtResource("1_n6yr6")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nub35"]
+atlas = ExtResource("1_n6yr6")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgks6"]
+atlas = ExtResource("1_n6yr6")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1yhlu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8g0i4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nub35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgks6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m2ne2"]
+radius = 50.159744
+
+[node name="fish" type="CharacterBody2D" unique_id=320546456]
+script = ExtResource("1_8g0i4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=692632651]
+sprite_frames = SubResource("SpriteFrames_1yhlu")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1438907811]
+shape = SubResource("CircleShape2D_m2ne2")

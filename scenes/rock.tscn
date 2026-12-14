@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bekhmmgaj6jny"]
+
+[ext_resource type="Script" uid="uid://b14t4v1p05dmv" path="res://scripts/rock.gd" id="1_mek2u"]
+[ext_resource type="Texture2D" uid="uid://dvuxbax4lph6o" path="res://assets/rock.png" id="2_mek2u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ik6fu"]
+atlas = ExtResource("2_mek2u")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_872ht"]
+atlas = ExtResource("2_mek2u")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2d0s"]
+atlas = ExtResource("2_mek2u")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1yhlu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ik6fu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_872ht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2d0s")
+}],
+"loop": 1,
+"name": &"rock",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m2ne2"]
+radius = 50.159744
+
+[node name="rock" type="CharacterBody2D" unique_id=320546456]
+script = ExtResource("1_mek2u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=692632651]
+sprite_frames = SubResource("SpriteFrames_1yhlu")
+animation = &"rock"
+autoplay = "rock"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1438907811]
+shape = SubResource("CircleShape2D_m2ne2")

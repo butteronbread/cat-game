@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bpl2bssufgy1w"]
+
+[ext_resource type="PackedScene" uid="uid://g4pmwdyvmdp0" path="res://scenes/cat.tscn" id="1_8r3iy"]
+[ext_resource type="Script" uid="uid://bc3wcy5ci3a7k" path="res://scripts/play.gd" id="1_bofkp"]
+
+[node name="play" type="Node2D" unique_id=1113350999]
+script = ExtResource("1_bofkp")
+
+[node name="fishs" type="Node" parent="." unique_id=1690307480]
+
+[node name="cat" parent="." unique_id=2127412280 instance=ExtResource("1_8r3iy")]
+position = Vector2(369, 1541)

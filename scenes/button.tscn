@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bop34i5gh08g2"]
+
+[ext_resource type="Script" uid="uid://cqmpjn4jyh4km" path="res://scripts/button.gd" id="1_r04n3"]
+
+[node name="button" type="TextureButton" unique_id=1825092835]
+offset_right = 41.0
+offset_bottom = 23.0
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("1_r04n3")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
