@@ -2,22 +2,72 @@
 
 [ext_resource type="PackedScene" uid="uid://g4pmwdyvmdp0" path="res://scenes/cat.tscn" id="1_8r3iy"]
 [ext_resource type="Script" uid="uid://bc3wcy5ci3a7k" path="res://scripts/play.gd" id="1_bofkp"]
+[ext_resource type="Texture2D" uid="uid://csu5ngwy6uemh" path="res://assets/doodles/9.png" id="3_hsi3f"]
+[ext_resource type="Texture2D" uid="uid://dg7hovmmnttta" path="res://assets/doodles/2.png" id="4_65v2a"]
 
 [node name="play" type="Node2D" unique_id=1113350999]
 script = ExtResource("1_bofkp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=775446358]
+offset_left = -24.0
+offset_top = -50.0
+offset_right = 1102.0
+offset_bottom = 1773.0
 
 [node name="fishs" type="Node" parent="." unique_id=1690307480]
 
 [node name="rocks" type="Node" parent="." unique_id=1179116582]
 
 [node name="cat" parent="." unique_id=2127412280 instance=ExtResource("1_8r3iy")]
+z_index = 1
 position = Vector2(369, 1541)
+scale = Vector2(2, 2)
 
 [node name="score" type="Label" parent="." unique_id=1328935578]
+z_index = 2
 offset_top = 40.0
 offset_right = 720.0
 offset_bottom = 215.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 128
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="high_score" type="Label" parent="." unique_id=1764006169]
+visible = false
+z_index = 2
+offset_top = 867.0
+offset_right = 720.0
+offset_bottom = 955.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "*new high score*"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hint" type="Label" parent="." unique_id=1227104258]
+visible = false
+z_index = 2
+offset_top = 85.0
+offset_right = 720.0
+offset_bottom = 173.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "*click anywhere to exit*"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect8" type="TextureRect" parent="." unique_id=1380794279]
+offset_left = 34.0
+offset_top = 928.0
+offset_right = 134.0
+offset_bottom = 1015.0
+texture = ExtResource("3_hsi3f")
+
+[node name="TextureRect9" type="TextureRect" parent="." unique_id=1563603136]
+offset_left = 520.0
+offset_top = 581.0
+offset_right = 719.0
+offset_bottom = 696.0
+texture = ExtResource("4_65v2a")

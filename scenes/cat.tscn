@@ -89,7 +89,7 @@ animations = [{
 radius = 50.08992
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t8pth"]
-size = Vector2(20, 296)
+size = Vector2(23, 393)
 
 [node name="cat" type="Area2D" unique_id=112925610]
 script = ExtResource("1_se5fe")
@@ -106,7 +106,7 @@ shape = SubResource("CircleShape2D_se5fe")
 script = ExtResource("3_t8pth")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="preeat" unique_id=199053152]
-position = Vector2(0, -102)
+position = Vector2(-1.5, -150.5)
 shape = SubResource("RectangleShape2D_t8pth")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

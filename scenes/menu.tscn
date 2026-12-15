@@ -1,7 +1,16 @@
 [gd_scene format=3 uid="uid://c83tj8rvxb1ri"]
 
+[ext_resource type="Script" uid="uid://cgxiqv1y1c6j7" path="res://scripts/main.gd" id="1_mhnvy"]
 [ext_resource type="PackedScene" uid="uid://bop34i5gh08g2" path="res://scenes/button.tscn" id="1_vjb58"]
 [ext_resource type="Texture2D" uid="uid://djms2q26c7txc" path="res://assets/play.png" id="2_con2f"]
+[ext_resource type="Script" uid="uid://byobsqlb1jygr" path="res://scenes/global_scripts.gd" id="3_con2f"]
+[ext_resource type="Texture2D" uid="uid://c2y7s4edn3yh1" path="res://assets/doodles/1.png" id="5_ufwb2"]
+[ext_resource type="Texture2D" uid="uid://ddvovv2lspf3p" path="res://assets/doodles/3.png" id="6_6cdou"]
+[ext_resource type="Texture2D" uid="uid://1h0a1mimoysv" path="res://assets/doodles/4.png" id="7_i42df"]
+[ext_resource type="Texture2D" uid="uid://x8rwgeimivof" path="res://assets/doodles/5.png" id="8_7jp70"]
+[ext_resource type="Texture2D" uid="uid://dmjl5q1ukpqgb" path="res://assets/doodles/6.png" id="9_mxgkd"]
+[ext_resource type="Texture2D" uid="uid://dv7s7tqtwm88s" path="res://assets/doodles/7.png" id="10_g6gyw"]
+[ext_resource type="Texture2D" uid="uid://b8uql8w840qj7" path="res://assets/doodles/8.png" id="11_3dmrc"]
 
 [node name="menu" type="Control" unique_id=992457485]
 layout_mode = 3
@@ -10,13 +19,90 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_mhnvy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1458984351]
+layout_mode = 0
+offset_left = -439.0
+offset_top = -70.0
+offset_right = 829.0
+offset_bottom = 1709.0
+
+[node name="global_scripts" type="Node" parent="." unique_id=884736697]
+script = ExtResource("3_con2f")
 
 [node name="button" parent="." unique_id=1825092835 instance=ExtResource("1_vjb58")]
 layout_mode = 0
-offset_left = 210.0
-offset_top = 662.0
-offset_right = 540.0
-offset_bottom = 846.0
+offset_left = 195.0
+offset_top = 640.0
+offset_right = 525.0
+offset_bottom = 820.0
 texture_normal = ExtResource("2_con2f")
 destination = "play"
 button_name = "play"
+
+[node name="high_score" type="Label" parent="." unique_id=368697929]
+visible = false
+layout_mode = 0
+offset_left = 195.0
+offset_top = 836.0
+offset_right = 525.0
+offset_bottom = 881.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "*high score: 0*"
+horizontal_alignment = 1
+
+[node name="Node" type="Node" parent="." unique_id=1041371659]
+
+[node name="TextureRect" type="TextureRect" parent="Node" unique_id=2143190595]
+offset_left = 46.0
+offset_top = 1412.0
+offset_right = 221.25772
+offset_bottom = 1582.0
+texture = ExtResource("5_ufwb2")
+
+[node name="TextureRect2" type="TextureRect" parent="Node" unique_id=10961127]
+offset_left = 552.0
+offset_top = 870.0
+offset_right = 678.0
+offset_bottom = 980.0
+texture = ExtResource("6_6cdou")
+
+[node name="TextureRect3" type="TextureRect" parent="Node" unique_id=154816690]
+offset_left = 64.0
+offset_top = 1034.0
+offset_right = 287.0
+offset_bottom = 1167.0
+texture = ExtResource("7_i42df")
+
+[node name="TextureRect4" type="TextureRect" parent="Node" unique_id=352345049]
+offset_left = 551.0
+offset_top = 978.0
+offset_right = 693.0
+offset_bottom = 1071.0
+texture = ExtResource("8_7jp70")
+
+[node name="TextureRect5" type="TextureRect" parent="Node" unique_id=655344234]
+offset_left = 531.0
+offset_top = 1081.0
+offset_right = 690.0
+offset_bottom = 1197.0
+texture = ExtResource("9_mxgkd")
+
+[node name="TextureRect6" type="TextureRect" parent="Node" unique_id=1536619844]
+offset_left = 23.0
+offset_top = 254.0
+offset_right = 706.0
+offset_bottom = 446.0
+texture = ExtResource("10_g6gyw")
+
+[node name="TextureRect7" type="TextureRect" parent="Node" unique_id=695690799]
+offset_left = 316.0
+offset_top = 1239.0
+offset_right = 516.0
+offset_bottom = 1604.0
+texture = ExtResource("11_3dmrc")
+
+[connection signal="mouse_entered" from="button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="button" to="." method="_on_button_mouse_exited"]
